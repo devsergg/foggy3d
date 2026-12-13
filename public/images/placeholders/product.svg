@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#e8e6e1"/>
+  <g fill="none" stroke="#a8a49c" stroke-width="3">
+    <path d="M300 560h200l-20-260h-160z"/>
+    <path d="M308 520h184M311 480h178M314 440h172M317 400h166M320 360h160M323 320h154"/>
+    <ellipse cx="400" cy="300" rx="80" ry="14"/>
+  </g>
+  <text x="400" y="640" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="4" fill="#8a867e">PLACEHOLDER</text>
+</svg>

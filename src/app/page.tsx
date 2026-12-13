@@ -10,6 +10,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { animationVariants } from '@/hooks/useAnimations';
 import { useState, useEffect } from 'react';
+import { sampleProducts } from '@/data/products';
 
 // Hero slides data - Mollyjogger style
 const heroSlides = [
@@ -39,37 +40,17 @@ const heroSlides = [
   }
 ];
 
-// Featured products - curated selection
-const featuredProducts = [
-  {
-    id: '1',
-    name: 'Amanita Table Lamp',
-    image: '/images/products/amanita-lamp/17-4.7.jpg',
-    price: '$49.99',
-    category: 'Lighting'
-  },
-  {
-    id: '2',
-    name: 'Brisa Lamp',
-    image: '/images/products/brisa-lamp/19-5.5.jpg',
-    price: '$44.99',
-    category: 'Lighting'
-  },
-  {
-    id: '3',
-    name: 'Nido Vase',
-    image: '/images/products/nido-vase/nido.png',
-    price: '$32.99',
-    category: 'Home & Garden'
-  },
-  {
-    id: '4',
-    name: 'Inyo Incense Holder',
-    image: '/images/products/home-decor/decor-inyo.png',
-    price: '$19.99',
-    category: 'Home Decor'
-  }
-];
+// Featured products - pulled from the catalog data
+const featuredProducts = sampleProducts
+  .filter((product) => product.featured)
+  .slice(0, 4)
+  .map((product) => ({
+    id: product.id,
+    name: product.name,
+    image: product.images[0],
+    price: `$${product.price.toFixed(2)}`,
+    category: product.category.replace('-', ' '),
+  }));
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -235,7 +216,7 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
               >
                 <div className="bg-neutral-50 border border-neutral-200 overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                  <Link href={`/products/${product.id}`} className="block">
+                  <Link href={`/products#${product.id}`} className="block">
                     {/* Product Image */}
                     <div className="relative aspect-square overflow-hidden">
                       <Image
